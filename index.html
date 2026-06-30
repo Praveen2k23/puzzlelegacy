@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puzzle Legacy - Train Your Brain</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:       #f4f7f9;
+            --surface:  #dde6ed;
+            --surface2: #c8d6e0;
+            --ink:      #1c2b35;
+            --ink-soft: #4a6070;
+            --ink-faint:#7e99a8;
+            --accent:   #2d6a8f;
+            --accent2:  #1a4a63;
+            --highlight:#4fa3c8;
+            --white:    #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        /* Scroll progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            z-index: 9999;
+            transition: width 0.1s;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: rgba(244,247,249,0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--surface2);
+            transition: box-shadow 0.3s;
+        }
+
+        nav.scrolled {
+            box-shadow: 0 4px 24px rgba(45,106,143,0.10);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 32px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: var(--accent);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 6px;
+        }
+
+        .menu-toggle span {
+            width: 24px; height: 2px;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .menu-toggle.active span:nth-child(2) { opacity: 0; }
+        .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--ink-soft);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+            background: var(--surface);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding: 130px 32px 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text { animation: fadeInUp 0.9s ease both; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--surface);
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 68px;
+            line-height: 1.05;
+            letter-spacing: -1.5px;
+            color: var(--ink);
+            margin-bottom: 20px;
+        }
+
+        h1 span { color: var(--accent); }
+
+        .hero-subtitle {
+            font-size: 18px;
+            line-height: 1.75;
+            color: var(--ink-soft);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 56px;
+        }
+
+        .btn {
+            padding: 15px 32px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+            cursor: pointer;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 8px 24px rgba(45,106,143,0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent2);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(45,106,143,0.35);
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--ink);
+            border: 1.5px solid var(--surface2);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface2);
+            transform: translateY(-2px);
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--surface2);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(45,106,143,0.12);
+            border-color: var(--accent);
+        }
+
+        .stat-number {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--ink-faint);
+            margin-top: 6px;
+        }
+
+        /* Phone mockup */
+        .hero-visual {
+            animation: fadeInUp 0.9s ease 0.15s both;
+            display: flex;
+            justify-content: center;
+            perspective: 900px;
+        }
+
+        .phone-3d {
+            width: 300px;
+            height: 600px;
+            animation: phoneFloat 7s ease-in-out infinite;
+        }
+
+        @keyframes phoneFloat {
+            0%, 100% { transform: rotateY(-8deg) rotateX(4deg) translateY(0); }
+            50%       { transform: rotateY(8deg)  rotateX(-4deg) translateY(-16px); }
+        }
+
+        .phone-frame {
+            width: 100%;
+            height: 100%;
+            background: var(--ink);
+            border-radius: 42px;
+            padding: 10px;
+            box-shadow: 0 40px 80px rgba(28,43,53,0.25), inset 0 0 0 1.5px rgba(255,255,255,0.08);
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 34px;
+            overflow: hidden;
+            background: var(--surface);
+        }
+
+        .screen-content {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, #d0dde7 0%, #bcd0dc 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+        }
+
+        .screen-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            color: var(--ink);
+            margin-bottom: 32px;
+            letter-spacing: -0.3px;
+        }
+
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            width: 200px; height: 200px;
+        }
+
+        .puzzle-tile {
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            color: var(--accent);
+            box-shadow: 0 3px 10px rgba(28,43,53,0.12);
+            animation: tileFloat 2.2s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.1s);
+        }
+
+        .puzzle-tile:last-child { background: transparent; box-shadow: none; }
+
+        @keyframes tileFloat {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-4px); }
+        }
+
+        /* SECTIONS */
+        section { position: relative; }
+
+        .section-pad { padding: 100px 32px; }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 52px;
+            line-height: 1.1;
+            letter-spacing: -0.8px;
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--ink-soft);
+            font-weight: 400;
+        }
+
+        /* FEATURES */
+        .features { background: var(--white); }
+
+        .features-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg);
+            border: 1px solid var(--surface2);
+            border-radius: 20px;
+            padding: 36px 28px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 16px 40px rgba(45,106,143,0.12);
+        }
+
+        .feature-icon {
+            width: 52px; height: 52px;
+            background: var(--surface);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            font-size: 22px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .feature-description {
+            font-size: 15px;
+            color: var(--ink-soft);
+            line-height: 1.7;
+        }
+
+        /* HOW IT WORKS */
+        .how-it-works { background: var(--bg); }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .step-card {
+            background: var(--white);
+            border: 1px solid var(--surface2);
+            border-radius: 20px;
+            padding: 36px 28px;
+            flex: 1;
+            max-width: 300px;
+            min-width: 260px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 44px rgba(45,106,143,0.14);
+            border-color: var(--accent);
+        }
+
+        .step-number {
+            width: 44px; height: 44px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin: 0 auto 16px;
+        }
+
+        .step-icon {
+            font-size: 36px;
+            color: var(--highlight);
+            margin-bottom: 14px;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .step-description {
+            font-size: 14px;
+            color: var(--ink-soft);
+            line-height: 1.65;
+        }
+
+        .step-arrow {
+            font-size: 22px;
+            color: var(--surface2);
+        }
+
+        /* FUNCTIONS */
+        .functions-section { margin-top: 60px; }
+
+        .functions-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--ink);
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .functions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .function-item {
+            background: var(--white);
+            border: 1px solid var(--surface2);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .function-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--highlight);
+            box-shadow: 0 12px 28px rgba(45,106,143,0.10);
+        }
+
+        .function-icon {
+            width: 44px; height: 44px;
+            background: var(--surface);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            font-size: 18px;
+            margin: 0 auto 14px;
+            transition: all 0.3s;
+        }
+
+        .function-item:hover .function-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        .function-item h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 7px;
+        }
+
+        .function-item p {
+            font-size: 13px;
+            color: var(--ink-soft);
+            line-height: 1.6;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievements { background: var(--white); }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .achievement-card {
+            background: var(--bg);
+            border: 1px solid var(--surface2);
+            border-radius: 18px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
+            box-shadow: 0 16px 36px rgba(45,106,143,0.12);
+        }
+
+        .achievement-icon {
+            width: 52px; height: 52px;
+            background: var(--surface);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            font-size: 22px;
+            margin: 0 auto 14px;
+            transition: all 0.3s;
+        }
+
+        .achievement-card:hover .achievement-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        .achievement-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 7px;
+        }
+
+        .achievement-desc {
+            font-size: 14px;
+            color: var(--ink-soft);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: var(--surface2);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 6px;
+            transition: width 0.8s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--ink);
+            color: rgba(255,255,255,0.7);
+            padding: 72px 32px 36px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            margin-bottom: 36px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: white;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand h3 img {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+        }
+
+        .footer-tagline {
+            font-size: 14px;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-link {
+            width: 40px; height: 40px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            color: rgba(255,255,255,0.65);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .footer-column h4 {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 18px;
+        }
+
+        .footer-column ul { list-style: none; }
+
+        .footer-column a {
+            color: rgba(255,255,255,0.45);
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 12px;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover { color: rgba(255,255,255,0.9); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255,255,255,0.3);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 60px; }
+            h1 { font-size: 52px; }
+            .cta-group { justify-content: center; }
+            .stats { grid-template-columns: repeat(3,1fr); }
+            .footer-content { grid-template-columns: 1fr 1fr; gap: 40px; }
+            .phone-3d { width: 260px; height: 520px; }
+        }
+
+        @media (max-width: 768px) {
+            nav { }
+
+            .menu-toggle { display: flex; }
+
+            .nav-links {
+                position: fixed;
+                top: 68px; left: 0; right: 0;
+                flex-direction: column;
+                background: rgba(244,247,249,0.97);
+                backdrop-filter: blur(16px);
+                border-bottom: 1px solid var(--surface2);
+                padding: 16px 24px 24px;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-8px);
+                transition: all 0.25s;
+                gap: 4px;
+            }
+
+            .nav-links.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+            .nav-links li { width: 100%; }
+
+            .nav-links a { display: block; width: 100%; }
+
+            h1 { font-size: 38px; }
+            h2 { font-size: 34px; }
+            .section-pad { padding: 72px 20px; }
+            .hero { padding: 110px 20px 60px; }
+            .stats { grid-template-columns: 1fr; gap: 12px; }
+            .phone-3d { width: 240px; height: 480px; }
+            .puzzle-grid { width: 180px; height: 180px; }
+            .footer-content { grid-template-columns: 1fr; gap: 36px; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .steps-container { flex-direction: column; }
+            .step-arrow { transform: rotate(90deg); }
+            .step-card { max-width: 100%; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 32px; }
+            .features-grid, .functions-grid, .achievements-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"><img src="puzzle_icon.png" style="width:20px;height:20px;" alt=""></div>
+                <span>Puzzle Legacy</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-eyebrow">
+                    <i class="fas fa-puzzle-piece"></i>
+                    Brain Training App
+                </div>
+                <h1>Ultimate<br><span>Puzzle Legacy</span></h1>
+                <p class="hero-subtitle">
+                    Train your brain with the most addictive sliding puzzle game. Multiple modes, stunning visuals, and endless challenges await you.
+                </p>
+                <div class="cta-group">
+                    <a href="https://play.google.com/store/apps/details?id=com.legacy.puzzle&pcampaignid=web_share" class="btn btn-primary">
+                        <i class="fab fa-google-play"></i>
+                        Download Now
+                    </a>
+                    <a href="#features" class="btn btn-secondary">Learn More</a>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Downloads</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.8</div>
+                        <div class="stat-label">Star Rating</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Reviews</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="phone-3d">
+                    <div class="phone-frame">
+                        <div class="phone-screen">
+                            <div class="screen-content">
+                                <div class="screen-title">Puzzle Legacy</div>
+                                <div class="puzzle-grid">
+                                    <div class="puzzle-tile" style="--i:0">1</div>
+                                    <div class="puzzle-tile" style="--i:1">2</div>
+                                    <div class="puzzle-tile" style="--i:2">3</div>
+                                    <div class="puzzle-tile" style="--i:3">4</div>
+                                    <div class="puzzle-tile" style="--i:4">5</div>
+                                    <div class="puzzle-tile" style="--i:5">6</div>
+                                    <div class="puzzle-tile" style="--i:6">7</div>
+                                    <div class="puzzle-tile" style="--i:7">8</div>
+                                    <div class="puzzle-tile" style="--i:8"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features section-pad">
+        <div class="section-header reveal">
+            <h2>Everything You Need</h2>
+            <p class="section-subtitle">Discover features designed for the ultimate puzzle experience</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                <h3 class="feature-title">Multiple Game Modes</h3>
+                <p class="feature-description">Choose from Numbers, Colors, Pictures, and Art Gallery modes. Each offers a unique visual experience tailored to your preferences.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-sliders-h"></i></div>
+                <h3 class="feature-title">Customizable Difficulty</h3>
+                <p class="feature-description">Select grid sizes from 3x3 to 5x5. Perfect for beginners and puzzle masters seeking the ultimate challenge.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+                <h3 class="feature-title">Achievement System</h3>
+                <p class="feature-description">Unlock 20 achievements as you progress. Track your journey from novice to ultimate puzzle master with our comprehensive reward system.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3 class="feature-title">Advanced Statistics</h3>
+                <p class="feature-description">Monitor your performance with detailed stats including best times, total moves, win rates, and improvement trends over time.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-palette"></i></div>
+                <h3 class="feature-title">Beautiful Themes</h3>
+                <p class="feature-description">Switch between light and dark modes. Enjoy stunning gradient backgrounds and smooth animations that enhance your gaming experience.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-save"></i></div>
+                <h3 class="feature-title">Auto-Save Progress</h3>
+                <p class="feature-description">Your game progress, statistics, and achievements are automatically saved locally. Never lose your progress even when offline.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="fas fa-route"></i></div>
+                <h3 class="feature-title">MZE Quest (Maze Quest)</h3>
+                <p class="feature-description">Navigate challenging mazes, avoid traps, and reach the exit using quick thinking. Progressive difficulty and fast levels make it a fun brain-training adventure.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works section-pad">
+        <div class="section-header reveal">
+            <h2>How It Works</h2>
+            <p class="section-subtitle">Get started in three simple steps</p>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-card reveal">
+                <div class="step-number">1</div>
+                <div class="step-icon"><i class="fas fa-download"></i></div>
+                <h3 class="step-title">Download and Install</h3>
+                <p class="step-description">Download the app from Google Play Store or App Store. Installation takes less than a minute with minimal storage requirements.</p>
+            </div>
+
+            <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+
+            <div class="step-card reveal">
+                <div class="step-number">2</div>
+                <div class="step-icon"><i class="fas fa-gamepad"></i></div>
+                <h3 class="step-title">Choose Your Mode</h3>
+                <p class="step-description">Select from 4 exciting game modes and pick your preferred difficulty level. Customize the experience to match your skill.</p>
+            </div>
+
+            <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+
+            <div class="step-card reveal">
+                <div class="step-number">3</div>
+                <div class="step-icon"><i class="fas fa-play"></i></div>
+                <h3 class="step-title">Start Playing</h3>
+                <p class="step-description">Slide tiles to solve puzzles, earn achievements, and track your progress. Challenge yourself to beat your best times.</p>
+            </div>
+        </div>
+
+        <!-- App Functions -->
+        <div class="functions-section">
+            <h3 class="functions-title">Powerful App Functions</h3>
+            <div class="functions-grid">
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-stopwatch"></i></div>
+                    <h4>Timer and Move Counter</h4>
+                    <p>Track your solving time and total moves for each puzzle attempt</p>
+                </div>
+
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-shuffle"></i></div>
+                    <h4>Shuffle and Reset</h4>
+                    <p>Instantly shuffle tiles or reset the puzzle to start fresh</p>
+                </div>
+
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h4>Hint System</h4>
+                    <p>Get smart hints when stuck to keep the game flowing</p>
+                </div>
+
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-image"></i></div>
+                    <h4>Custom Images</h4>
+                    <p>Upload your own photos to create personalized puzzles</p>
+                </div>
+
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-volume-up"></i></div>
+                    <h4>Sound Effects</h4>
+                    <p>Enjoy satisfying audio feedback with customizable volume</p>
+                </div>
+
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-globe"></i></div>
+                    <h4>Leaderboard</h4>
+                    <p>Compete with players worldwide and climb the rankings</p>
+                </div>
+
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-wifi"></i></div>
+                    <h4>Offline Mode</h4>
+                    <p>Play anytime, anywhere without internet connection</p>
+                </div>
+
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-cloud"></i></div>
+                    <h4>Cloud Sync</h4>
+                    <p>Sync progress across multiple devices seamlessly</p>
+                </div>
+
+                <div class="function-item reveal">
+                    <div class="function-icon"><i class="fas fa-compass"></i></div>
+                    <h4>MZE Quest Maze Levels</h4>
+                    <p>Play maze stages with increasing difficulty and quick restarts for fast practice</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section id="achievements" class="achievements section-pad">
+        <div class="section-header reveal">
+            <h2>Unlock Achievements</h2>
+            <p class="section-subtitle">Challenge yourself and earn rewards as you master the game</p>
+        </div>
+
+        <div class="achievements-grid">
+            <div class="achievement-card reveal">
+                <div class="achievement-icon"><i class="fas fa-medal"></i></div>
+                <h3 class="achievement-title">First Victory</h3>
+                <p class="achievement-desc">Complete your first puzzle</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+            </div>
+
+            <div class="achievement-card reveal">
+                <div class="achievement-icon"><i class="fas fa-bolt"></i></div>
+                <h3 class="achievement-title">Speed Demon</h3>
+                <p class="achievement-desc">Solve a 4x4 puzzle in under 2 minutes</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+            </div>
+
+            <div class="achievement-card reveal">
+                <div class="achievement-icon"><i class="fas fa-brain"></i></div>
+                <h3 class="achievement-title">Master Mind</h3>
+                <p class="achievement-desc">Complete 100 puzzles in any mode</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+            </div>
+
+            <div class="achievement-card reveal">
+                <div class="achievement-icon"><i class="fas fa-images"></i></div>
+                <h3 class="achievement-title">Art Collector</h3>
+                <p class="achievement-desc">Complete all Art Gallery puzzles</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+            </div>
+
+            <div class="achievement-card reveal">
+                <div class="achievement-icon"><i class="fas fa-fire"></i></div>
+                <h3 class="achievement-title">Hot Streak</h3>
+                <p class="achievement-desc">Solve puzzles for 7 consecutive days</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+            </div>
+
+            <div class="achievement-card reveal">
+                <div class="achievement-icon"><i class="fas fa-crown"></i></div>
+                <h3 class="achievement-title">Ultimate Master</h3>
+                <p class="achievement-desc">Solve a 5x5 puzzle with minimum moves</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:20%"></div></div>
+            </div>
+
+            <div class="achievement-card reveal">
+                <div class="achievement-icon"><i class="fas fa-flag-checkered"></i></div>
+                <h3 class="achievement-title">Maze Explorer</h3>
+                <p class="achievement-desc">Complete your first MZE Quest maze</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:50%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>
+                    <img src="puzzle_icon.png" alt="Puzzle Legacy">
+                    Puzzle Legacy
+                </h3>
+                <p class="footer-tagline">Train your brain, master the puzzle.</p>
+                <div class="social-links">
+                    <a href="https://www.tiktok.com/@puzzle_legacy?is_from_webapp=1&sender_device=pc" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-of-service.html">Terms of Service</a></li>
+                    <li><a href="cookie-policy.html">Cookie Policy</a></li>
+                    <li><a href="licenses.html">Licenses</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="mailto:puzzlelegacycommunity@gmail.com">Contact Us</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2025 Puzzle Legacy. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="privacy-policy.html">Privacy</a>
+                <a href="terms-of-service.html">Terms</a>
+                <a href="cookie-policy.html">Cookies</a>
+                <a href="licenses.html">Licenses</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll progress
+        window.addEventListener('scroll', () => {
+            const el = document.getElementById('scrollProgress');
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            el.style.width = (window.scrollY / h * 100) + '%';
+        });
+
+        // Nav scroll class
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks   = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            navLinks.classList.remove('active');
+        }));
+        document.addEventListener('click', e => {
+            if (!e.target.closest('nav')) {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', function(e) {
+            const t = document.querySelector(this.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        }));
+
+        // Reveal on scroll
+        const revealObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+        // Active nav link
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 180) cur = s.id; });
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+            });
+        });
+
+        // Parallax phone
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', e => {
+                const p = document.querySelector('.phone-3d');
+                if (p) {
+                    const x = (e.clientX / window.innerWidth  - 0.5) * 14;
+                    const y = (e.clientY / window.innerHeight - 0.5) * 14;
+                    p.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+                }
+            });
+        }
+    </script>
+
+    <script>
+        document.addEventListener('contextmenu', event => event.preventDefault());
+    </script>
+
+    <script>
+        setInterval(() => {
+            if (window.outerWidth - window.innerWidth > 100) {
+                document.body.innerHTML = 'Developer tools are not allowed.';
+            }
+        }, 500);
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-analytics.js";
+        const firebaseConfig = {
+            apiKey: "AIzaSyA3K5MdwVwr-x1GUapCxwbEenXJI-TbBoQ",
+            authDomain: "puzzle-legacy.firebaseapp.com",
+            projectId: "puzzle-legacy",
+            storageBucket: "puzzle-legacy.firebasestorage.app",
+            messagingSenderId: "970943491422",
+            appId: "1:970943491422:web:988e0e347a018062cbb3cf",
+            measurementId: "G-XGG7MGN9Z6"
+        };
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+    </script>
+</body>
+</html>

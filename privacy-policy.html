@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Licenses - Puzzle Legacy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg:       #f4f7f9;
+            --surface:  #dde6ed;
+            --surface2: #c8d6e0;
+            --ink:      #1c2b35;
+            --ink-soft: #4a6070;
+            --ink-faint:#7e99a8;
+            --accent:   #2d6a8f;
+            --accent2:  #1a4a63;
+            --highlight:#4fa3c8;
+            --white:    #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.7;
+        }
+
+        .top-nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--surface2);
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(45,106,143,0.06);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+            font-size: 17px;
+        }
+
+        .logo-icon {
+            width: 34px; height: 34px;
+            background: var(--accent);
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo-icon img { width: 20px; height: 20px; }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--ink-soft);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--surface2);
+            transition: all 0.2s;
+        }
+
+        .back-link:hover { background: var(--surface2); color: var(--ink); }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+
+        .page-header {
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--surface2);
+        }
+
+        .page-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--surface);
+            padding: 5px 12px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+        }
+
+        .page-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 48px;
+            line-height: 1.1;
+            letter-spacing: -0.8px;
+            color: var(--ink);
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 17px;
+            color: var(--ink-soft);
+        }
+
+        .intro-box {
+            background: var(--surface);
+            border-left: 3px solid var(--accent);
+            padding: 18px 22px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 40px;
+        }
+
+        .intro-box p { font-size: 15px; color: var(--ink-soft); margin-bottom: 8px; }
+        .intro-box p:last-child { margin-bottom: 0; }
+
+        .content h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 26px;
+            color: var(--ink);
+            margin-top: 48px;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .content h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            font-size: 15px;
+            color: var(--ink-soft);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+
+        .content ul, .content ol {
+            margin: 0 0 20px 20px;
+        }
+
+        .content li {
+            font-size: 15px;
+            color: var(--ink-soft);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .content strong { color: var(--ink); font-weight: 600; }
+
+        /* LICENSE CARDS */
+        .license-card {
+            background: var(--white);
+            border: 1px solid var(--surface2);
+            border-radius: 14px;
+            padding: 24px 26px;
+            margin: 16px 0;
+            transition: all 0.25s;
+        }
+
+        .license-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(45,106,143,0.10);
+        }
+
+        .license-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .license-name {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--ink);
+            font-family: 'DM Sans', monospace;
+        }
+
+        .license-badge {
+            background: var(--surface);
+            color: var(--accent);
+            border: 1px solid var(--surface2);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .license-version {
+            font-size: 13px;
+            color: var(--ink-faint);
+            margin-bottom: 10px;
+        }
+
+        .license-description {
+            font-size: 14px;
+            color: var(--ink-soft);
+            line-height: 1.65;
+            margin-bottom: 14px;
+        }
+
+        .license-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.2s;
+        }
+
+        .license-link:hover { gap: 8px; }
+
+        /* INFO / CONTACT BOXES */
+        .info-box {
+            background: var(--white);
+            border: 1px solid var(--surface2);
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin: 24px 0;
+        }
+
+        .info-box h3 { margin-top: 0; }
+        .info-box p { margin-bottom: 8px; }
+        .info-box p:last-child { margin-bottom: 0; }
+
+        .contact-box {
+            background: var(--white);
+            border: 1px solid var(--surface2);
+            border-radius: 14px;
+            padding: 24px 26px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .contact-box h3 { margin-top: 0; margin-bottom: 10px; color: var(--ink); font-size: 16px; font-weight: 700; }
+
+        .contact-box a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid var(--surface2);
+            transition: border-color 0.2s;
+        }
+
+        .contact-box a:hover { border-color: var(--accent); }
+
+        .page-footer {
+            margin-top: 60px;
+            padding-top: 28px;
+            border-top: 1px solid var(--surface2);
+            text-align: center;
+            font-size: 13px;
+            color: var(--ink-faint);
+            line-height: 1.8;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 28px; right: 28px;
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(45,106,143,0.3);
+            z-index: 500;
+        }
+
+        .scroll-top.visible { opacity: 1; pointer-events: auto; }
+        .scroll-top:hover { background: var(--accent2); transform: translateY(-3px); }
+
+        @media (max-width: 640px) {
+            .page-title { font-size: 34px; }
+            .container { padding: 32px 16px 60px; }
+            .top-nav { padding: 0 16px; }
+            .license-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <a href="index.html" class="logo">
+            <div class="logo-icon"><img src="puzzle_icon.png" alt="Puzzle Legacy"></div>
+            <span>Puzzle Legacy</span>
+        </a>
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i>
+            Back to Home
+        </a>
+    </nav>
+
+    <div class="container">
+
+        <div class="page-header">
+            <div class="page-eyebrow"><i class="fas fa-file-lines"></i> Legal</div>
+            <h1 class="page-title">Open Source Licenses</h1>
+            <p class="page-subtitle">Third-party software and libraries used in Puzzle Legacy</p>
+        </div>
+
+        <div class="intro-box">
+            <p>Puzzle Legacy is built with the help of amazing open-source software. This page acknowledges the third-party libraries, frameworks, and tools that make our app possible.</p>
+            <p><strong>We are grateful to the open-source community for their contributions.</strong></p>
+        </div>
+
+        <div class="content">
+
+            <h2>Core Framework</h2>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">Flutter</div>
+                    <div class="license-badge">BSD-3-Clause</div>
+                </div>
+                <div class="license-version">Version: 3.x</div>
+                <p class="license-description">Flutter is Google's UI toolkit for building natively compiled applications for mobile, web, and desktop from a single codebase. It provides the foundation for Puzzle Legacy's beautiful and responsive interface.</p>
+                <a href="https://flutter.dev" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">Dart</div>
+                    <div class="license-badge">BSD-3-Clause</div>
+                </div>
+                <div class="license-version">Version: 3.x</div>
+                <p class="license-description">Dart is the programming language optimized for building mobile, desktop, server, and web applications. It powers all the logic and functionality in Puzzle Legacy.</p>
+                <a href="https://dart.dev" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <h2>Flutter Packages</h2>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">flutter_riverpod</div>
+                    <div class="license-badge">MIT</div>
+                </div>
+                <div class="license-version">Version: 2.x</div>
+                <p class="license-description">A reactive caching and data-binding framework. Riverpod makes it easy to manage app state and ensures smooth performance across all screens.</p>
+                <a href="https://riverpod.dev" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">hive</div>
+                    <div class="license-badge">Apache-2.0</div>
+                </div>
+                <div class="license-version">Version: 2.x</div>
+                <p class="license-description">Hive is a lightweight and blazing-fast key-value database written in pure Dart. It stores your game progress, statistics, and preferences locally on your device.</p>
+                <a href="https://docs.hivedb.dev" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">shared_preferences</div>
+                    <div class="license-badge">BSD-3-Clause</div>
+                </div>
+                <div class="license-version">Version: 2.x</div>
+                <p class="license-description">Provides persistent storage for simple data. Used to save app settings and user preferences across sessions.</p>
+                <a href="https://pub.dev/packages/shared_preferences" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">path_provider</div>
+                    <div class="license-badge">BSD-3-Clause</div>
+                </div>
+                <div class="license-version">Version: 2.x</div>
+                <p class="license-description">Finds commonly used locations on the filesystem. Allows Puzzle Legacy to store data in the appropriate directories on your device.</p>
+                <a href="https://pub.dev/packages/path_provider" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <h2>UI and Graphics</h2>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">google_fonts</div>
+                    <div class="license-badge">Apache-2.0</div>
+                </div>
+                <div class="license-version">Version: 6.x</div>
+                <p class="license-description">Allows easy integration of Google Fonts into Flutter apps. Provides beautiful typography throughout the app.</p>
+                <a href="https://pub.dev/packages/google_fonts" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">flutter_svg</div>
+                    <div class="license-badge">MIT</div>
+                </div>
+                <div class="license-version">Version: 2.x</div>
+                <p class="license-description">Renders SVG files in Flutter apps. Used for scalable icons and graphics that look crisp on any screen size.</p>
+                <a href="https://pub.dev/packages/flutter_svg" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <h2>Security and Utilities</h2>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">crypto</div>
+                    <div class="license-badge">BSD-3-Clause</div>
+                </div>
+                <div class="license-version">Version: 3.x</div>
+                <p class="license-description">Implementations of SHA, MD5, and HMAC cryptographic functions. Used for secure data handling within the app.</p>
+                <a href="https://pub.dev/packages/crypto" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <h2>Image and Media</h2>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">image_picker</div>
+                    <div class="license-badge">Apache-2.0</div>
+                </div>
+                <div class="license-version">Version: 1.x</div>
+                <p class="license-description">Allows users to select images from their device gallery or camera. Enables custom image puzzles in Puzzle Legacy.</p>
+                <a href="https://pub.dev/packages/image_picker" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <div class="license-card">
+                <div class="license-header">
+                    <div class="license-name">cached_network_image</div>
+                    <div class="license-badge">MIT</div>
+                </div>
+                <div class="license-version">Version: 3.x</div>
+                <p class="license-description">Loads and caches network images. Provides smooth image loading with caching support for art gallery puzzles.</p>
+                <a href="https://pub.dev/packages/cached_network_image" class="license-link" target="_blank">Learn more <i class="fas fa-arrow-right fa-xs"></i></a>
+            </div>
+
+            <h2>License Summary</h2>
+
+            <div class="info-box">
+                <h3>Common Licenses Used</h3>
+                <ul>
+                    <li><strong>MIT License:</strong> Permissive license with minimal restrictions</li>
+                    <li><strong>BSD-3-Clause:</strong> Permissive license similar to MIT with attribution requirements</li>
+                    <li><strong>Apache 2.0:</strong> Permissive license with patent grant and contribution provisions</li>
+                </ul>
+                <p>All these licenses allow commercial use, modification, and distribution, making them perfect for open-source projects.</p>
+            </div>
+
+            <h2>Full License Texts</h2>
+
+            <p>The complete license texts for all third-party software can be viewed within the app:</p>
+            <ol>
+                <li>Open Puzzle Legacy</li>
+                <li>Go to <strong>Settings</strong> then <strong>About</strong></li>
+                <li>Tap on <strong>Licenses</strong> to view all dependencies</li>
+            </ol>
+
+            <h2>Acknowledgments</h2>
+
+            <p>We extend our heartfelt thanks to:</p>
+            <ul>
+                <li>The <strong>Flutter team</strong> at Google for creating an amazing framework</li>
+                <li>All <strong>open-source contributors</strong> who maintain the packages we use</li>
+                <li>The <strong>Dart and Flutter community</strong> for their support and resources</li>
+                <li>Artists and content creators whose work inspires the art gallery puzzles</li>
+            </ul>
+
+            <h2>Questions About Licenses?</h2>
+
+            <div class="contact-box">
+                <h3>Need More Information?</h3>
+                <p>If you have questions about the licenses or attribution for any component used in Puzzle Legacy, please contact the Puzzle Legacy Team:</p>
+                <p style="margin-top:10px;"><a href="mailto:puzzlelegacycommunity@gmail.com">puzzlelegacycommunity@gmail.com</a></p>
+            </div>
+
+        </div>
+
+        <div class="page-footer">
+            <p>&copy; 2025 Puzzle Legacy. All rights reserved.</p>
+            <p>Built with open-source software</p>
+            <p style="margin-top:4px;">Last updated: December 7, 2025</p>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        const scrollTop = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            scrollTop.classList.toggle('visible', window.scrollY > 300);
+        });
+        scrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Animate license cards on scroll
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.style.opacity = '1';
+                    e.target.style.transform = 'translateY(0)';
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.license-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(16px)';
+            card.style.transition = 'all 0.5s ease';
+            obs.observe(card);
+        });
+    </script>
+    <script>document.addEventListener('contextmenu', e => e.preventDefault());</script>
+    <script>
+        setInterval(() => {
+            if (window.outerWidth - window.innerWidth > 100) document.body.innerHTML = 'Developer tools are not allowed.';
+        }, 500);
+    </script>
+</body>
+</html>
